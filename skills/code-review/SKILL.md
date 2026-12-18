@@ -17,6 +17,8 @@ Multi-perspective code review with two commands:
 - `review-change` - follow [review-change.md](review-change.md)
 - `review-pr` - follow [review-pr.md](review-pr.md)
 
+Pass any comments-only request to [Render the Review in the shared engine](../review-engine/SKILL.md#step-9-render-the-review). Both routes use its draft comment format and authorization rules.
+
 ## Dev-Task Review Variants
 
 When used inside the bytebot dev-task engine, two specialized review modes are available:

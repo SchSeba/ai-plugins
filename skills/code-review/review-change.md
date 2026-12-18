@@ -21,8 +21,7 @@ After completing the steps below, use the shared review workflow from [../review
    git rev-parse --is-inside-work-tree
    ```
 
-3. **Initialize CodeGraph (if available):** If the CodeGraph MCP server is configured, check for a `.codegraph/` directory in the project root. If it does not exist, run `codegraph init` to build the initial code graph. CodeGraph provides semantic code intelligence — use `codegraph_explore` throughout the review to understand call paths, blast radius, and symbol relationships instead of manually reading files. If CodeGraph is not available, **inform the user** and fall back to manual exploration.
-4. Identify the base branch for comparison:
+3. Identify the base branch for comparison:
 
    ```bash
    git symbolic-ref refs/remotes/origin/HEAD 2>/dev/null || echo "origin/main"
@@ -48,7 +47,7 @@ git diff --cached --stat
 git diff --cached
 ```
 
-If still no changes, inform the user and stop.
+Also inspect in-scope untracked files as additions against an empty file, so their hunks and line numbers can be used in draft comments. If there are no changes after including those files, inform the user and stop.
 
 ## Step 3: Context
 
@@ -74,7 +73,6 @@ Look for clues about what the change is trying to accomplish:
 
 - Current branch name (e.g., `feature/add-auth`, `fix/null-pointer`)
 - Recent commit messages
-- If CodeGraph is available, use `codegraph_explore` to understand the surrounding code context for changed symbols — callers, callees, and blast radius — to better assess the impact of the change. If CodeGraph is not available, **inform the user** and fall back to manual file reading.
 - If unclear, ask the user what the change is about before reviewing
 
 ## Step 4: Size Assessment
@@ -87,7 +85,7 @@ Run the shared review workflow from [../review-engine/SKILL.md](../review-engine
 
 ## Step 6: Present Findings
 
-Use the output format below, then follow the Optional Interactive Finding Presentation from [../review-engine/SKILL.md](../review-engine/SKILL.md).
+Use the private report below and follow [Render the Review](../review-engine/SKILL.md#step-9-render-the-review) for the draft comments and comments-only requests.
 
 Map the shared review verdicts like this:
 
@@ -95,13 +93,10 @@ Map the shared review verdicts like this:
 - `CHANGES_REQUESTED` -> `HAS_ISSUES`
 - Use `NEEDS_DISCUSSION` when intent or context remains unclear after the review.
 
-When the user approves a finding ("yes"), apply the fix directly to the local file. After applying:
+If the user explicitly requests applying a fix, follow the shared authorization rules. After applying:
 
 1. Read the file to confirm the change looks correct.
 2. Show the user the applied diff snippet.
-3. Move to the next finding.
-
-**Do NOT commit or push changes. Do NOT run git add/commit/push.**
 
 ### Output Format
 
@@ -125,8 +120,8 @@ When the user approves a finding ("yes"), apply the fix directly to the local fi
 - **Size**: {assessment emoji} — {N} files, +{add} −{del}
 - **Commits on branch**: {N} ({quality note}) or "uncommitted changes only"
 
-### Findings
-(presented one at a time — see Interactive Finding Presentation in SKILL.md)
+### Draft Comments
+{drafts from the shared review engine}
 
 ### What's Good
 - {praise for well-written code, smart design decisions, good coverage}
