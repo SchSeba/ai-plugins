@@ -32,7 +32,7 @@ If no PR link or number was provided, ask the user for the pull request URL befo
 
    Findings that span multiple perspectives appear under each relevant one. Findings that don't clearly map go under Developer Review.
 
-3. **Render the report** using four sequential sections instead of the default flat format. Each section acts as a self-contained review from that engineering role:
+3. **Render the report** using four sequential sections instead of the default flat format. If the user requests comments only, follow the shared engine's comments-only mode. Each perspective section uses the shared draft comment format:
 
    ```text
    ## PR Review: <PR title>
@@ -46,14 +46,7 @@ If no PR link or number was provided, ask the user for the pull request URL befo
    ### 1. Developer Review
    Code quality, maintainability, performance, scalability, and coding standards.
 
-   #### [{severity}] {title}
-   **File**: `path/to/file.ext` (lines N–M)
-   **Category**: {category}
-
-   {Detailed explanation of the issue.}
-
-   **How to fix:**
-   {code snippet showing the corrected code}
+   {draft comments in the shared format}
 
    **Developer Verdict**: {pass/fail summary}
 
@@ -97,7 +90,6 @@ If no PR link or number was provided, ask the user for the pull request URL befo
 
 ## Rules
 
-- **Every finding MUST include a fix** — both a clear explanation and a code snippet showing corrected code.
 - **Empty perspectives are fine.** If a perspective has no findings, state that explicitly (e.g., "No security issues found.") rather than omitting the section.
 - **Verdict comes from the review engine** — follow its severity-based verdict rules. A single critical or high finding in any perspective triggers REQUEST_CHANGES.
-- **Interactive finding presentation** still applies — follow the optional interactive flow from `review-engine/SKILL.md` for publishing findings to GitHub.
+- Follow the shared engine's authorization and optional interactive presentation rules.

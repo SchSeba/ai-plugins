@@ -12,9 +12,8 @@ After completing the steps below, use the shared review workflow from [../review
 
 ## Step 1: Setup
 
-1. Use the GitHub MCP or `gh` CLI to fetch PR metadata (title, body, labels, base/head branches, linked issues).
+1. Use the GitHub MCP or `gh` CLI to fetch PR metadata (title, body, labels, base and head branches and SHAs, linked issues).
 2. Clone or checkout the PR branch under `/tmp` if full file access is needed beyond the diff.
-3. **Initialize CodeGraph (if available):** If the CodeGraph MCP server is configured, check for a `.codegraph/` directory in the cloned/checked-out project. If it does not exist, run `codegraph init` to build the initial code graph. Use `codegraph_explore` throughout the review to understand call paths, blast radius, and symbol relationships — it replaces manual grep/find/read loops with a single tool call returning the relevant source and context. If CodeGraph is not available, **inform the user** and fall back to manual exploration.
 
 ## Step 2: PR Context & Commit Quality
 
@@ -79,7 +78,7 @@ If any checks are **failing**:
 
 ## Step 6: Save Review
 
-Write the full review to the docs workspace using numbered revisions.
+Write the full review, including draft comments, to the private docs workspace using numbered revisions. If no private docs workspace is configured, save the same report in private local storage outside the reviewed worktree.
 
 1. List existing reviews:
 
@@ -97,7 +96,7 @@ Write the full review to the docs workspace using numbered revisions.
 
 ## Step 7: Present Findings
 
-Use the output format below, then follow the Optional Interactive Finding Presentation from [../review-engine/SKILL.md](../review-engine/SKILL.md).
+Use the private report below and follow [Render the Review](../review-engine/SKILL.md#step-9-render-the-review) for the draft comments and comments-only requests.
 
 Map the shared review verdicts like this:
 
@@ -105,13 +104,11 @@ Map the shared review verdicts like this:
 - `CHANGES_REQUESTED` -> `REQUEST_CHANGES`
 - Use `NEEDS_DISCUSSION` when context remains incomplete or ambiguous.
 
-When the user approves a finding ("yes"), publish the comment to GitHub using the GitHub MCP or `gh` CLI.
-
-**Do NOT publish to GitHub unless the user explicitly approves each finding.**
+Publish only the drafts the user explicitly approves for publication. Use GitHub's diff anchor on the recorded head SHA and verify that the target still matches the draft before posting.
 
 ### Output Format
 
-The **first line** MUST be the clickable link to the saved review:
+In the default response, start with a clickable link to the saved review:
 
 ```text
 📄 [View full review](pr-reviews/{repo}-pr{number}-revision-{N}.md)
@@ -141,8 +138,8 @@ The **first line** MUST be the clickable link to the saved review:
 |-------|--------|---------|
 | {name} | ✅/❌/⏳ | {detail} |
 
-### Findings
-(presented one at a time — see Interactive Finding Presentation in SKILL.md)
+### Draft Comments
+{drafts from the shared review engine}
 
 ### What's Good
 - {praise for well-written code, smart design decisions, good coverage}

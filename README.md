@@ -195,6 +195,8 @@ cp -r commands/* ~/.cursor/commands/
 
 Multi-perspective code review that spawns parallel specialist reviewers (security, performance, language-specific, testing, etc.) and aggregates their findings into a single verdict.
 
+Local and PR reviews include private, CodeRabbit-style draft comments. Ask for `comments only` to show just the drafts. Publishing, applying fixes, and pushing each require an explicit request for that action.
+
 Supports two modes:
 
 | Command | Description |
@@ -440,7 +442,7 @@ without changes.
 
 ### review
 
-Structured four-perspective PR review. Runs the [code-review](#code-review) `review-pr` pipeline (diff analysis, parallel reviewer spawning, CI checks, finding aggregation) and groups the output into four engineering perspectives instead of the default flat severity-sorted format. Every issue found includes a clear explanation of how to fix it and a code snippet showing corrected code.
+Structured four-perspective PR review. Runs the [code-review](#code-review) `review-pr` pipeline (diff analysis, parallel reviewer spawning, CI checks, finding aggregation) and groups the draft comments into four engineering perspectives.
 
 **Usage:**
 
@@ -570,6 +572,7 @@ ai-plugins/
     │   └── SKILL.md
     ├── review-engine/
     │   ├── SKILL.md
+    │   ├── draft-comment-format.md
     │   └── review-perspectives.md
     └── write-a-skill/
         ├── SKILL.md

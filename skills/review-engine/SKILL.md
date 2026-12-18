@@ -20,11 +20,13 @@ Use this engine when:
 - Optional implementation plan
 - Optional prior review findings when iterating
 
+Review privately and keep the reviewed worktree, index, and remote read-only by default. Save private reports outside the reviewed worktree. Publishing comments or a formal review, applying fixes, and pushing reviewed changes each require an explicit request that covers that action. A request for review or draft comments grants none of those permissions.
+
 ## Shared Review Workflow
 
 ### Step 1: Get the Diff
 
-Identify the base and the revision under review. For a PR, record the head SHA. For local work, include the staged, unstaged and new files in scope. Read the complete change against its base. When a hunk omits a guard, producer or consumer, use CodeGraph when available to trace its callers and callees. If the project has no usable index, follow the configured provider's setup instructions to initialize it. If the provider is unavailable, state that limitation and inspect the source directly.
+Identify the base and the revision under review. For a PR, record the head SHA. For local work, include the staged, unstaged and new files in scope. Read the complete change against its base. When a hunk omits a guard, producer or consumer, use an existing CodeGraph index when available to trace its callers and callees. Otherwise inspect the source directly.
 
 ### Step 2: Context Assessment
 
@@ -55,7 +57,7 @@ Use the mapping in [review-perspectives.md](review-perspectives.md) to select th
 
 Group related perspectives and assign independent, read-only reviews of distinct risks or subsystems. Give each reviewer the request, the base and head, relevant diffs and perspective criteria, and access to surrounding code. The agent coordinating the review owns the combined verdict. If parallel review is unavailable, cover the same perspectives sequentially.
 
-Ask each reviewer for findings in the Step 9 format with their perspective attached, or a short account of what they checked if they found none. For a suspected regression, request a supported input, the path it takes, the expected and actual outcomes, and the difference from the base. A focused test or a trace through the code can establish the failure.
+Ask each reviewer for candidate findings with their perspective attached, or a short account of what they checked if they found none. For a suspected regression, request a supported input, the path it takes, the expected and actual outcomes, and the difference from the base. A focused test or a trace through the code can establish the failure.
 
 As the coordinator, verify each candidate against the source. Look for evidence that could invalidate it, such as validation before the call, a feature gate, a later change or a test with the same preconditions. Deduplicate by cause and assign severity from the verified impact. If a consequential assumption remains open, ask a specific question and say what would settle it. Report pre-existing behavior, superseded concerns and agreed follow-ups separately when they affect the decision. Sort confirmed findings by severity.
 
@@ -83,39 +85,11 @@ Trace the changed behavior through real entry points. For shared state, identify
 
 Assess confidence from the evidence inspected. Use HIGH when the affected paths and their contracts are verified, MEDIUM when some behavior is inferred, and LOW when substantial code or context was unavailable. Name the missing evidence when it affects the verdict.
 
-### Step 9: Render Verdict
+### Step 9: Render the Review
 
-Use this format:
+Draft a CodeRabbit-style comment for each verified finding with an anchor in the reviewed diff. Follow the [shared draft comment format](draft-comment-format.md). Keep verified issues without a valid anchor in the private report as observations and account for them in the verdict.
 
-```text
-## Code Review
-
-**Verdict**: APPROVED / CHANGES_REQUESTED
-
-**Summary**: Revision reviewed, overall assessment and any material coverage limits.
-
-### Findings
-
-#### [{severity}] {title}
-**File**: `path/to/file.ext` (lines N-M)
-**Category**: {bug|security|performance|style|test|database|api|dependency}
-
-{Trigger, expected and actual outcomes, and supporting code or test evidence}
-
-**How to fix**:
-{actionable correction or regression test, with a code suggestion when useful}
-
----
-
-(repeat for each finding)
-
-### What's Good
-- {praise for well-written code, smart decisions}
-
-### Stats
-- Files reviewed: N
-- Findings: N critical, N high, N medium, N low, N info
-```
+Use the parent workflow's report format, or include the reviewed revision, verdict, confidence, summary, draft comments, strengths and finding counts in a private report. When the user requests **comments only**, show only the draft comments in the response. Keep the analysis, verdict and any private report the workflow saves. If there are no draft comments, state that briefly.
 
 #### Verdict rules
 
@@ -125,24 +99,7 @@ Use this format:
 
 ## Optional Interactive Finding Presentation
 
-When a parent workflow needs user approval before acting on each finding, present each finding one at a time:
-
-```text
-Issue N of M
-
-1. Code snippet
-   File path, line numbers, and the relevant code
-
-2. Issue found by review
-   Description of the problem
-
-3. Suggested fix
-   Proposed comment and corrected code
-
-Action? (yes / no / skip)
-```
-
-Do not proceed to the next finding until the user responds. If the parent workflow is local code review, apply the fix only after explicit approval. If the parent workflow is PR review, publish the comment only after explicit approval.
+When the user requests an interactive review, show each draft with the shared format. Name the proposed action when asking for approval. Wait for the response before acting or advancing to the next draft. Before an authorized edit or publication, verify that the draft's evidence and anchor still match the target revision.
 
 ## Guidelines
 
