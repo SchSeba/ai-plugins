@@ -5,6 +5,8 @@ description: Generate comprehensive test suites for specified code, discovering 
 
 # Generate Tests Command
 
+Before finishing the task, load the ai-plugins `retrospective` skill and follow [Task closeout](../skills/retrospective/SKILL.md#task-closeout).
+
 Use the text after the command name as the target file, component, or module to generate tests for. If your command runtime exposes `$ARGUMENTS`, treat it as that same value.
 
 If no target was provided, ask the user which file, component, or module they want tests for before proceeding.

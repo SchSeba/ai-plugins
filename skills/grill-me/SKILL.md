@@ -5,6 +5,8 @@ description: Stress-test a plan, design, or architecture by conducting a relentl
 
 # Grill Me
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 A structured interview skill that stress-tests a plan, design, or architecture decision by walking every branch of the decision tree, one question at a time.
 
 ## When to Use

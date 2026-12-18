@@ -5,6 +5,8 @@ description: Create new agent skills with proper structure, conventions, and reg
 
 # Write a Skill
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 Step-by-step workflow for creating a new skill in this repository. Every new skill follows the same structure and must be registered in `README.md`.
 
 A skill exists to wrangle **predictability** out of a stochastic system — the agent taking the same _process_ every run, not the same output. Every decision below serves that goal.
@@ -81,6 +83,8 @@ Organize content using the **information hierarchy** — a ladder ranked by how 
 
 ```markdown
 # Skill Title
+
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
 
 Brief overview (1–2 sentences).
 
@@ -172,6 +176,9 @@ Read and follow:
 <Brief guidance on default behavior or how to handle missing input.>
 ```
 
+If a command implements a workflow directly, give it the same task closeout
+instruction as a skill, with the link relative to the command file.
+
 **Completion criterion**: The command file exists, its frontmatter is valid, and its "Read and follow" section points to the correct `SKILL.md`.
 
 ## Step 6: Update README.md
@@ -205,6 +212,7 @@ Before finishing, verify every item. Each is a **completion criterion** for the 
 - [ ] Description front-loads a **leading word** and includes trigger phrases ("Use when...")
 - [ ] Description has one trigger per branch — no synonym duplication
 - [ ] Steps end with checkable **completion criteria**
+- [ ] The skill and any command that implements a workflow directly point to **Task closeout** in the shared retrospective
 - [ ] No **no-ops** — every sentence changes behavior versus the default
 - [ ] No **duplication** — each meaning has a **single source of truth**
 - [ ] No hardcoded CLI commands or make targets in the skill body

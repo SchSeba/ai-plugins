@@ -5,7 +5,7 @@ description: Implement and review a feature using an approved plan. Run plan-fea
 
 # Develop Feature Command
 
-This command first runs `plan-feature` to produce an implementation plan, then executes `develop-feature` for implementation, review, and validation.
+This command uses the `plan-feature` skill from this plugin to produce an implementation plan, then uses the `develop-feature` skill for implementation, review, and validation.
 
 Use the text after the command name as the feature request. If your command runtime exposes `$ARGUMENTS`, treat it as that same value.
 

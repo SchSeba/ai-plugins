@@ -5,6 +5,8 @@ description: Review pull requests and local changes with reusable multi-perspect
 
 # Code Review
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 Multi-perspective code review with two commands:
 
 | Command | Description |
