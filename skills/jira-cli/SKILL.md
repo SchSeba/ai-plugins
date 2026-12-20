@@ -5,6 +5,8 @@ description: Interact with Jira using the jira-cli tool. Query issues, epics, sp
 
 # Jira CLI
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 Interact with Jira via [jira-cli](https://github.com/ankitpokhrel/jira-cli).
 
 ## Prerequisites

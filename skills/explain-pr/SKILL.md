@@ -5,6 +5,8 @@ description: Explain a pull request in plain language — summarise purpose, key
 
 # Explain PR
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 Produce a structured, plain-language explanation of the current pull request so reviewers and teammates can understand _what_ changed, _why_, and _what to watch for_ — without reading every line of diff.
 
 ## Workflow
