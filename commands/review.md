@@ -13,7 +13,7 @@ If no PR link or number was provided, ask the user for the pull request URL befo
 
 ## Execution
 
-1. **Run the `code-review review-pr` workflow.** Read and follow these files in order:
+1. **Run the `code-review review-pr` workflow.** Load `code-review` from this plugin and follow these files in order:
    - `skills/code-review/SKILL.md` — route to `review-pr`
    - `skills/code-review/review-pr.md` — the full PR review workflow
    - `skills/review-engine/SKILL.md` — the shared review engine

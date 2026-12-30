@@ -5,6 +5,8 @@ description: Run a structured pre-push verification checklist for Kubernetes con
 
 # Kubernetes Pre-Push
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 A structured verification workflow for Kubernetes repository contributions.
 Analyzes the changed files in your working tree, determines which verification
 steps apply, and executes them in the correct dependency order — regenerating

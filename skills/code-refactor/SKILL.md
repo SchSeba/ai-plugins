@@ -5,6 +5,8 @@ description: Refactor and improve code quality across an entire project using pa
 
 # Code Refactor
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 A four-phase refactoring workflow: **Analyze → Plan → Refactor → Verify** with iterative sub-agent execution until the entire project is covered.
 
 ## Usage

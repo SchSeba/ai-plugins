@@ -184,7 +184,7 @@ cp -r commands/* ~/.cursor/commands/
 | [kubernetes-pre-push](#kubernetes-pre-push) | Structured pre-push verification checklist for Kubernetes contributions | `/kubernetes-pre-push` |
 | [learn-from-comments](#learn-from-comments) | Learn project guidance from completed Local Review threads | [`/learn-from-comments`](commands/learn-from-comments.md), [`/publish-review-learnings`](commands/publish-review-learnings.md) |
 | [pr-comment-resolver](#pr-comment-resolver) | Resolve PR review comments one-by-one with user approval | `/pr-comment-resolver` |
-| [retrospective](#retrospective) | Learn durable standards from merged PR feedback | `/retrospective` |
+| [retrospective](#retrospective) | Learn durable standards from task outcomes and merged PR feedback | `/retrospective` |
 | [review](#review) | Structured four-perspective PR review (Developer, QE, Security, DevOps) — routes through `code-review review-pr` | `/review` |
 | [review-engine](#review-engine) | Reusable review engine (shared by other skills) | `/review-engine` |
 | [write-a-skill](#write-a-skill) | Create new agent skills with proper structure, conventions, and registration | `/write-a-skill` |
@@ -428,11 +428,14 @@ Before compatibility handling, the resolver compares the PR with an identified a
 
 ### retrospective
 
-Reviews the accepted changes and discussion of a merged PR to identify
-evidence-backed project standards and workflow improvements. Manual runs open
-a PR for validated guidance changes. ByteBot submits proposals through its
-controller, which validates and publishes them. A retrospective can finish
-without changes.
+The agent responsible for the task runs one concise retrospective at closeout
+after using any ai-plugins skill or standalone command. It considers verified
+outcomes and accepted corrections across the task, including delegated work and
+retries. A task with no reusable lesson finishes without a guidance change.
+
+Use `/retrospective` to learn from the accepted changes and discussion of a
+merged PR. With explicit authorization, publish validated guidance through an
+ai-plugins PR. ByteBot runs its retrospective through its existing controller.
 
 ```text
 /retrospective https://github.com/owner/repo/pull/42
@@ -588,11 +591,10 @@ ai-plugins/
 
 ## Project Knowledge
 
-Skills in this plugin automatically learn and persist knowledge about the projects they work with. This creates a **self-improving feedback loop** — every coding session, PR review, or comment resolution builds up project-specific knowledge that makes future sessions faster and more accurate.
-
-### How it works
-
-When a skill finishes working on a project, it writes what it learned into a `projects/<project-name>/` directory in this plugin repository. The directory name matches the project's repository name (e.g., `projects/sriov-network-operator/`, `projects/bytebot/`).
+A [task retrospective](skills/retrospective/SKILL.md#task-closeout) can propose
+verified lessons under `projects/<project-name>/` in this plugin repository.
+The directory name matches the target repository name, such as
+`projects/sriov-network-operator/`.
 
 Each project directory contains up to four files:
 
@@ -607,9 +609,9 @@ Each project directory contains up to four files:
 
 Knowledge is persisted and discovered from two sources:
 
-1. **The target project's `.ai-rules/` directory** (`.ai-rules/CODING.md`, etc.) — Skills **write** learned knowledge here. It lives alongside the project code, so any tool or agent working on the same project benefits automatically. Since `.ai-rules/` is inside the project repo itself, no project-name subdirectory is needed.
+1. **The target project's `.ai-rules/` directory** (`.ai-rules/CODING.md`, etc.) holds project-local guidance. A skill can update it when the task authorizes those edits.
 
-2. **This plugin repo** (`projects/<project-name>/CODING.md`, etc.) — Skills also **write** knowledge here. This shared layer makes knowledge available across ALL skills in the plugin. For example, validation commands discovered by `develop-feature` are also available to `pr-comment-resolver` and `code-review`.
+2. **This plugin repo** (`projects/<project-name>/CODING.md`, etc.) holds shared guidance for all skills. A retrospective proposes changes privately and uses an authorized ai-plugins PR for publication.
 
 ### Example
 

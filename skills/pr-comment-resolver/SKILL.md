@@ -5,6 +5,8 @@ description: Resolve PR review comments one-by-one with user approval. Use when 
 
 # PR Comment Resolver
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 Resolve pull request review comments interactively, one at a time, with explicit user approval before each change. Keep each comment's reply unset until its relevant implementation is complete, the final candidate PR change set supports the change, and applicable validation has been checked. The final change set is the PR head compared with its base; while approved work is still uncommitted, inspect the candidate tree against that same base. Publish an eligible reply only after the full review and knowledge persistence are complete, the user confirms the latest reviewed PR head was pushed, and the user separately approves that exact reply.
 
 ## Input Format
@@ -325,27 +327,15 @@ Actual merge conflicts are blocking rebase/conflict work under the separate reba
 
 **DO NOT push the branch. DO NOT run `git push`.**
 
-### Step 7 — Self-Improving Knowledge Persistence
+### Step 7 — Verified Project Knowledge
 
-> **After resolving PR comments, persist what you learned.** This creates a self-improving feedback loop so future review-fix sessions on the same project benefit from accumulated knowledge.
+After resolving PR comments, record verified lessons and carry the evidence into task closeout for any shared plugin guidance. Complete this checkpoint even when no lesson qualifies.
 
-You MUST persist learned knowledge into **two layers**. Both use the same three-file structure:
+When edits to the reviewed project's `.ai-rules/` are within the authorized scope, use its three-file structure:
 
 - **`CODING.md`** — Best practices learned from this PR review: reviewer-requested patterns, coding conventions enforced, common mistakes flagged, pitfalls to avoid.
 - **`VALIDATION.md`** — Exact validation and build commands used to verify fixes. Include formatting, vetting/type-checking, linting, testing, and building commands — the goal is to capture the exact commands that work for this project.
 - **`REVIEWING.md`** — Review patterns and insights: what kinds of issues reviewers catch, preferred fix approaches, coding standards enforced during review, common reviewer expectations for this project.
-
-#### Layer 1: Target project's `.ai-rules/` directory
-
-Write to `.ai-rules/CODING.md`, `.ai-rules/VALIDATION.md`, and `.ai-rules/REVIEWING.md` inside the target project's own repository.
-
-This captures knowledge that lives alongside the project code. Since the `.ai-rules/` folder is inside the target project repo itself, no `<project-name>` subdirectory is needed — the project identity is implicit from the repo.
-
-#### Layer 2: Plugin repo's `projects/<project-name>/` directory
-
-Write to `projects/<project-name>/CODING.md`, `projects/<project-name>/VALIDATION.md`, and `projects/<project-name>/REVIEWING.md` in this plugin repository (the repo where this skill lives).
-
-This captures knowledge shared across ALL skills in this plugin repo. Any skill can read from `projects/<project-name>/` to benefit from knowledge discovered by other skills. For example, review patterns discovered by `pr-comment-resolver` are also available to `develop-feature` and `code-review`.
 
 #### What to persist
 
@@ -375,7 +365,7 @@ This captures knowledge shared across ALL skills in this plugin repo. Any skill 
 
 1. **Correct with evidence.** Read existing guidance first. Add only proven reusable practices with canonical source/revision provenance and scope. Correct or remove obsolete claims with a recorded reason, preserving useful provenance; do not append contradictory rules or turn one PR's preferences into universal policy.
 2. **Deduplicate.** If the new knowledge is already captured, skip it.
-3. **Create directories** if they don't exist (`.ai-rules/` in the target project, `projects/<project-name>/` in this plugin repo).
+3. **Create `.ai-rules/`** only when there is new guidance to record.
 4. **Persist after all fixes are applied.** Write knowledge files after all approved changes pass validation, so the content reflects confirmed patterns.
 5. **Include a timestamp header** for each entry so it's clear when the knowledge was captured.
 

@@ -5,6 +5,8 @@ description: Planning phase for feature development. Reads the codebase, gathers
 
 # Plan Feature
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 A standalone planning workflow that produces a detailed, actionable implementation plan for a feature, bug fix, or change specification.
 
 This skill reads the codebase, gathers context, runs parallel subagent investigations, and outputs a structured plan document. The plan supplies the scope, decisions and code references needed for implementation.

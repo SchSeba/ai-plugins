@@ -5,6 +5,8 @@ description: Commit staged changes with a conventional-commit message. Use when 
 
 # Commit Command
 
+Before finishing the task, load the ai-plugins `retrospective` skill and follow [Task closeout](../skills/retrospective/SKILL.md#task-closeout).
+
 Create a well-formatted git commit using conventional commit format.
 
 Use the text after the command name as an optional hint for the commit message. If your command runtime exposes `$ARGUMENTS`, treat it as that same value.

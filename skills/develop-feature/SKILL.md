@@ -5,6 +5,8 @@ description: Implement an approved feature or bug-fix plan, iterate on multi-per
 
 # Develop Feature
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 A three-phase development workflow: **Code -> Review -> Validate** with automated iteration until the review passes. Requires an approved implementation plan as input.
 
 Follow the project's production requirements. Choose tests and instrumentation for the behavior being changed and the failures its users or operators need to detect.
@@ -419,25 +421,13 @@ Record the checks run, what they establish and any gaps for the reviewer.
 
 ### Step 2.10: Persist Verified Project Knowledge
 
-When the task yields a reusable lesson, use the two knowledge layers below within the authorized repositories. Record the specific contract or decision and its supporting code, test, or accepted resolution on the relevant revision. An early proposal, an outdated thread, or a resolution flag alone is insufficient evidence of a defect.
+When the task yields a reusable lesson, record the specific contract or decision and its supporting code, test, or accepted resolution on the relevant revision. An early proposal, an outdated thread, or a resolution flag alone is insufficient evidence of a defect. Carry this evidence into task closeout for any shared plugin guidance.
 
-Both layers use the same three-file structure:
+When edits to the target project's `.ai-rules/` are within the authorized scope, use its three-file structure:
 
 - **`CODING.md`** — Best practices learned during this task: patterns from PR review comments, CI investigation findings, coding conventions discovered, pitfalls to avoid.
 - **`VALIDATION.md`** — Exact validation and build commands that mirror CI. Include formatting, vetting/type-checking, linting, testing, and building commands — the goal is to run the same validations CI runs locally, so issues are caught before pushing.
 - **`REVIEWING.md`** — Review patterns and insights: what kinds of issues reviewers catch, preferred fix approaches, coding standards enforced during review, common reviewer expectations for this project.
-
-#### Layer 1: Target project's `.ai-rules/` directory
-
-Write to `.ai-rules/CODING.md`, `.ai-rules/VALIDATION.md`, and `.ai-rules/REVIEWING.md` inside the target project's own repository.
-
-This captures knowledge that lives alongside the project code. Since the `.ai-rules/` folder is inside the target project repo itself, no `<project-name>` subdirectory is needed — the project identity is implicit from the repo.
-
-#### Layer 2: Plugin repo's `projects/<project-name>/` directory
-
-Write to `projects/<project-name>/CODING.md`, `projects/<project-name>/VALIDATION.md`, and `projects/<project-name>/REVIEWING.md` in this plugin repository (the repo where this skill lives).
-
-This captures knowledge shared across ALL skills in this plugin repo. Any skill can read from `projects/<project-name>/` to benefit from knowledge discovered by other skills. For example, validation commands discovered by `develop-feature` are also available to `pr-comment-resolver` and `code-review`.
 
 #### What to persist
 
@@ -467,7 +457,7 @@ This captures knowledge shared across ALL skills in this plugin repo. Any skill 
 
 1. **Append, don't replace.** If `CODING.md`, `VALIDATION.md`, or `REVIEWING.md` already exists, read it first and append new knowledge. Do not overwrite previously learned content.
 2. **Deduplicate.** If the new knowledge is already captured, skip it.
-3. **Create directories** if they don't exist (`.ai-rules/` in the target project, `projects/<project-name>/` in this plugin repo).
+3. **Create `.ai-rules/`** only when there is new guidance to record.
 4. **Verify before recording.** Record which commands passed on this revision and identify CI-only checks separately.
 5. **Include a timestamp header** for each entry so it's clear when the knowledge was captured.
 

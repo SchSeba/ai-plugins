@@ -5,6 +5,8 @@ description: Reusable multi-perspective code review engine for local diffs, pull
 
 # Review Engine
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 Reusable review workflow for any skill that needs to evaluate code changes.
 
 Use this engine when:

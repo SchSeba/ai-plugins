@@ -5,6 +5,8 @@ description: Investigate a running production application for bugs, performance 
 
 # Investigate App
 
+Follow [Task closeout](../retrospective/SKILL.md#task-closeout) in the `retrospective` skill before finishing the task.
+
 Analyze a running production application by collecting pod logs and Jaeger traces,
 spawning parallel specialist sub-agents to review multiple dimensions simultaneously,
 and producing a prioritized, actionable improvement plan.
